@@ -1,29 +1,24 @@
-<?php
+<!-- Chirp Form -->
+        <div class="card bg-base-100 shadow mt-8">
+            <div class="card-body">
+                <form method="POST" action="/chirps">
+                    @csrf
+                    <div class="form-control w-full">
+                        <textarea
+                            name="message"
+                            placeholder="What's on your mind?"
+                            class="textarea textarea-bordered w-full resize-none"
+                            rows="4"
+                            maxlength="255"
+                            required
+                        ></textarea>
+                    </div>
 
-namespace App\Http\Controllers;
-
-class ChirpController extends Controller
-{
-    public function index()
-    {
-        $chirps = [
-            [
-                'author' => 'Jane Doe',
-                'message' => 'Just deployed my first Laravel app! 🚀',
-                'time' => '5 minutes ago',
-            ],
-            [
-                'author' => 'John Smith',
-                'message' => 'Laravel makes web development fun again!',
-                'time' => '1 hour ago',
-            ],
-            [
-                'author' => 'Alice Johnson',
-                'message' => 'Working on something cool with Chirper...',
-                'time' => '3 hours ago',
-            ],
-        ];
-
-        return view('home', ['chirps' => $chirps]);
-    }
-}
+                    <div class="mt-4 flex items-center justify-end">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Chirp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
