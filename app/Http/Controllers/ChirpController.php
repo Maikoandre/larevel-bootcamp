@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chirp;
+use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
@@ -37,7 +38,9 @@ class ChirpController extends Controller
             'message' => 'required|string|max:255',
         ]);
 
-        auth()->user()->chirps()->create($validated);
+        $user = $request->user();
+
+        $user->chirps()->create($validated);
 
         return redirect('/')->with('success', 'Your chirp has been posted!');
     }
